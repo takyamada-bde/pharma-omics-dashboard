@@ -10,7 +10,7 @@ dependencies = [
     "openpyxl",
     "pandas[performance, excel]",
     "plotly",
-    "streamlit",
+    "streamlit[performance, charts]",
     "pyvis",
 ]
 
