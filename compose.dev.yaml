@@ -24,8 +24,8 @@ services:
     command: uvicorn main:app --host=0.0.0.0 --port=8000 --reload
     volumes:
       - ./backend:/usr/src
-    expose:
-      - "8000"
+    ports:
+      - "8000:8000"
     depends_on:
       - postgres
     networks:
@@ -37,8 +37,8 @@ services:
       context: ./frontend
       dockerfile: ../dockerfiles/frontend/Dockerfile.dev
     command: streamlit run app.py --server.address=0.0.0.0 --server.port=8501
-    ports:
-      - "8501:8501"
+    expose:
+      - "8501"
     volumes:
       - ./frontend:/usr/src
     depends_on:
